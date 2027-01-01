@@ -1,0 +1,14 @@
+FFmpeg ve ffprobe 9.1 (Windows x64, Gyan Essentials)
+Telif hakkı FFmpeg geliştiricilerine aittir.
+GNU GPL v3 metni LICENSE dosyasında, derleme bilgileri README.txt dosyasındadır.
+İki araç değiştirilmeden dağıtılmaktadır. Denge bunları ayrı süreçler olarak çalıştırır.
+İkili dosyalar
+https://www.gyan.dev/ffmpeg/builds/packages/ffmpeg-9.1-essentials_build.7z
+Arşivin SHA-256 değeri
+835b9a733445ba7a56a37a26cf7bde84e2f3ce7da2a8ec984276bb2abb1b922c
+FFmpeg kaynak kodu
+https://github.com/FFmpeg/FFmpeg/tree/74e4393595cf2b5857f0da925c4e0dd74ea306e5
+https://github.com/FFmpeg/FFmpeg/archive/74e4393595cf2b5857f0da925c4e0dd74ea306e5.tar.gz
+Windows derleyicisi ve derleme seçenekleri
+https://www.gyan.dev/ffmpeg/builds/
+bin\ffmpeg.exe -buildconf

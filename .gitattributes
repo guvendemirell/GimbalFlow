@@ -1,0 +1,8 @@
+* text=auto
+*.mp4 binary
+*.npz binary
+*.cubin binary
+*.dll binary
+*.exe binary
+*.ico binary
+*.sh text eol=lf

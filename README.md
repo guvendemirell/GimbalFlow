@@ -1,0 +1,29 @@
+# Denge AI Studio 2.0.0
+
+Windows, macOS ve Linux için Türkçe arayüzlü video sabitleme ve efekt uygulaması. Videolar yerel olarak işlenir.
+
+- Yürüyüş sarsıntısı ve jöle etkisi düzeltme, ayarlanabilir kırpma ve yan yana önizleme
+- 20 efekt, 16 renk stili, iki efekt katmanı ve özel `.cube` renk tabloları
+- Donanım algılama, kısa H.264 kodlama denemesi ve işlemciye otomatik dönüş
+
+| Sistem | Paket | GPU hesaplama seçenekleri |
+| --- | --- | --- |
+| Windows 11 x64 | EXE | CUDA, OpenCL |
+| macOS 13+ Apple Silicon veya Intel | Mimariye göre DMG | Metal |
+| Linux x86-64 | AppImage, DEB | CUDA, OpenCL |
+
+## İlk kullanım
+
+Örnekler düğmesinden bir video seçin. **4 sn önizle** ile karşılaştırmayı açın. **Kartımı test et** düğmesi, kullanılabilen hızlandırma işlemlerini ve kodlayıcıyı raporlar.
+
+Linux paketleri örnek video ile denendi. Fiziksel Windows, Mac ve GPU testleri bekliyor. Kurulum paketleri imzasızdır.
+
+## Geliştirme
+
+Kaynak kodu, modeller, örnek videolar, yerel modüller ve paketleme betikleri [Studio](Studio/) dizinindedir. Kurulum paketleri ve büyük çalışma zamanı bağımlılıkları Git geçmişine dahil edilmez.
+
+- [Kullanım kılavuzu](Studio/README.txt)
+- [Derleme ve test adımları](Studio/PROJE.md)
+- [Üçüncü taraf bileşenler ve lisanslar](Studio/licenses/Bilesenler.txt)
+
+Denge AI Studio'nun kendi kodu için ayrıca bir açık kaynak lisansı belirtilmemiştir. Üçüncü taraf bileşenler kendi lisanslarına tabidir.

@@ -1,0 +1,49 @@
+Denge AI Studio | Sürüm 2.0.0
+Bu paket aşağıdaki üçüncü taraf bileşenlerini içerir. Denge'nin kendi kaynak
+dosyaları Python, C, CUDA ve kurulum betikleri halinde uygulamanın yanındadır.
+Bileşenlerin telif ve lisans bildirimleri ilgili dosyalardadır.
+
+Qt 6.8.3, PySide6 Essentials 6.8.3 ve Shiboken6 6.8.3
+Copyright The Qt Company Ltd. and other contributors.
+Dinamik kitaplıklar GNU LGPL v3 kapsamındadır. İlgili izin ve koşullar için
+LGPL-3 ve GPL-3 metinlerine bakın. Kullanıcı bu kitaplıkları değiştirebilir,
+uyumlu sürümlerle değiştirebilir ve değişiklikleri ayıklamak için tersine
+mühendislik yapabilir. Değiştirilmemiş kitaplıkların sürüm kaynakları
+https://download.qt.io/archive/qt/6.8/6.8.3/submodules/
+https://download.qt.io/official_releases/QtForPython/pyside6/PySide6-6.8.3-src/
+https://code.qt.io/cgit/pyside/pyside-setup.git/?h=v6.8.3
+https://code.qt.io/cgit/qt/qtbase.git/?h=v6.8.3
+https://code.qt.io/cgit/qt/qtsvg.git/?h=v6.8.3
+
+Windows CPython 3.12.10 • runtime/LICENSE.txt
+https://www.python.org/downloads/release/python-31210/
+NumPy 2.2.6 ve OpenBLAS • runtime/numpy-2.2.6.dist-info/LICENSE.txt
+https://github.com/numpy/numpy
+OpenCV Python Headless 4.11.0.86 • runtime/cv2/LICENSE*.txt
+https://github.com/opencv/opencv-python
+NVIDIA Optical Flow SDK API 2 başlıkları ve yeniden dağıtım koşulları
+gpu/nvOpticalFlowCommon.h ve gpu/nvOpticalFlowCuda.h
+https://github.com/NVIDIA/NVIDIAOpticalFlowSDK
+Denge CUDA işlevleri CUDA 12.1 NVRTC ve ptxas ile derlenmiştir. Sürücü,
+TensorRT paketle birlikte dağıtılmaz.
+vid.stab IPM • LGPL-2.1-or-later • vidstab/BUILD.txt ve COPYING.LESSER
+Windows FFmpeg 9.1 ve ffprobe 9.1 • GPL v3 • FFmpeg/LICENSE ve FFmpeg/README.txt
+Copyright FFmpeg developers. 64-bit static Essentials build by Gyan Doshi.
+https://github.com/FFmpeg/FFmpeg/commit/74e4393595
+https://github.com/FFmpeg/FFmpeg
+https://www.gyan.dev/ffmpeg/builds/
+
+OpenColorIO 2.6.0 (BSD 3-Clause) • licenses/OpenColorIO-BSD.txt
+https://github.com/AcademySoftwareFoundation/OpenColorIO
+https://pypi.org/project/opencolorio/2.6.0/
+
+Linux ve macOS
+Python 3.12.16 • https://github.com/astral-sh/python-build-standalone
+Python lisansı python/lib/python3.12/LICENSE.txt dosyasındadır.
+NumPy, OpenCV ve OpenColorIO lisansları python/lib/python3.12/site-packages
+altında ilgili dağıtımların dizinlerindedir. Qt için yukarıdaki sürüm geçerlidir.
+FFmpeg GPL v3 altında ayrı bir süreçte çalışır. Linux derlemesi FFmpeg-Builds,
+Mac derlemeleri ffmpeg-static b6.1.1 dağıtımındandır. Paket kaynakları,
+sürümü ve sağlama toplamları için licenses/FFmpeg ve dagitim.json dosyasına bakın.
+Metal ve OpenCL sistem sürücülerinden yüklenir. Apple veya NVIDIA sürücüleri
+dağıtılmaz. AppImage çalışma zamanı https://github.com/AppImage/type2-runtime

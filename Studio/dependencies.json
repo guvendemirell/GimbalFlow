@@ -1,0 +1,90 @@
+{
+  "PySide6_Essentials-6.8.3-cp39-abi3-macosx_12_0_universal2.whl": {
+    "sha256": "aa56c135db924ecfaf50088baf32f737d28027419ca5fee67c0c7141b29184e3",
+    "url": "https://files.pythonhosted.org/packages/ad/74/082381f996baea3d6716d542c2184cb031e63f1cb6d4edca871fe82dd787/PySide6_Essentials-6.8.3-cp39-abi3-macosx_12_0_universal2.whl"
+  },
+  "PySide6_Essentials-6.8.3-cp39-abi3-manylinux_2_28_x86_64.whl": {
+    "sha256": "fd57fa0c886ef99b3844173322c0023ec77cc946a0c9a0cdfbc2ac5c511053c1",
+    "url": "https://files.pythonhosted.org/packages/f0/b2/3205336262bf88d57f01503df81ede2a0b1eecbb2a7d58978a5e5625f7c1/PySide6_Essentials-6.8.3-cp39-abi3-manylinux_2_28_x86_64.whl"
+  },
+  "appimage-runtime": {
+    "sha256": "617aa77314d57c8b8e4fae9c3f0b35af7b30d5529cb69e98f64f92510ed98a46",
+    "url": "https://github.com/AppImage/type2-runtime/releases/download/continuous/runtime-x86_64"
+  },
+  "fflinux.tar.xz": {
+    "sha256": "895e4ef4e0419b9daec6b7f8dd4e590b791e511c776510ebbb41e6074f6abb4b",
+    "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-linux64-gpl.tar.xz"
+  },
+  "ffmpeg-darwin-arm64": {
+    "sha256": "a90e3db6a3fd35f6074b013f948b1aa45b31c6375489d39e572bea3f18336584",
+    "url": "https://github.com/eugeneware/ffmpeg-static/releases/download/b6.1.1/ffmpeg-darwin-arm64"
+  },
+  "ffmpeg-darwin-x64": {
+    "sha256": "ebdddc936f61e14049a2d4b549a412b8a40deeff6540e58a9f2a2da9e6b18894",
+    "url": "https://github.com/eugeneware/ffmpeg-static/releases/download/b6.1.1/ffmpeg-darwin-x64"
+  },
+  "ffprobe-darwin-arm64": {
+    "sha256": "bb2db6f5d8cef919da12fbf592119a987202a8c060a886f3cab091f9cab90b64",
+    "url": "https://github.com/eugeneware/ffmpeg-static/releases/download/b6.1.1/ffprobe-darwin-arm64"
+  },
+  "ffprobe-darwin-x64": {
+    "sha256": "fa3add0ce901f7241abe0dfc0155d958fc834aca3f8ce61f87cc712ae669c1e0",
+    "url": "https://github.com/eugeneware/ffmpeg-static/releases/download/b6.1.1/ffprobe-darwin-x64"
+  },
+  "numpy-2.2.6-cp312-cp312-macosx_10_13_x86_64.whl": {
+    "sha256": "41c5a21f4a04fa86436124d388f6ed60a9343a6f767fced1a8a71c3fbca038ff",
+    "url": "https://files.pythonhosted.org/packages/82/5d/c00588b6cf18e1da539b45d3598d3557084990dcc4331960c15ee776ee41/numpy-2.2.6-cp312-cp312-macosx_10_13_x86_64.whl"
+  },
+  "numpy-2.2.6-cp312-cp312-macosx_11_0_arm64.whl": {
+    "sha256": "de749064336d37e340f640b05f24e9e3dd678c57318c7289d222a8a2f543e90c",
+    "url": "https://files.pythonhosted.org/packages/66/ee/560deadcdde6c2f90200450d5938f63a34b37e27ebff162810f716f6a230/numpy-2.2.6-cp312-cp312-macosx_11_0_arm64.whl"
+  },
+  "numpy-2.2.6-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl": {
+    "sha256": "fd83c01228a688733f1ded5201c678f0c53ecc1006ffbc404db9f7a899ac6249",
+    "url": "https://files.pythonhosted.org/packages/8c/3d/1e1db36cfd41f895d266b103df00ca5b3cbe965184df824dec5c08c6b803/numpy-2.2.6-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl"
+  },
+  "opencolorio-2.6.0-cp312-cp312-macosx_10_15_x86_64.whl": {
+    "sha256": "d28864f115f3dda50bdfc90ddef5ec15ed3b25de7f79610206e9f7b8db95d92a",
+    "url": "https://files.pythonhosted.org/packages/98/de/68bd79138e70bb92d8c6f46ee6eded2eac7f651413a08915ed532c50043b/opencolorio-2.6.0-cp312-cp312-macosx_10_15_x86_64.whl"
+  },
+  "opencolorio-2.6.0-cp312-cp312-macosx_11_0_arm64.whl": {
+    "sha256": "8cdf54595a1b6d9843aee7b4a5bf58b8e9b16436ef207adfc8677cbe1000ecb1",
+    "url": "https://files.pythonhosted.org/packages/ae/38/d85956b6d39c1c04a563621cce897b2135b46c2e0a179fdec5da15c301e4/opencolorio-2.6.0-cp312-cp312-macosx_11_0_arm64.whl"
+  },
+  "opencolorio-2.6.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl": {
+    "sha256": "a012ebd9bec55a7994870de6231a46a486476b527c5cb5c3b0c4d66bd34965fa",
+    "url": "https://files.pythonhosted.org/packages/72/3d/1f7c81e2fabe0dd64057c8daeea5218ed77b74c3d32320ad979b45b84737/opencolorio-2.6.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl"
+  },
+  "opencv_python_headless-4.11.0.86-cp37-abi3-macosx_13_0_arm64.whl": {
+    "sha256": "48128188ade4a7e517237c8e1e11a9cdf5c282761473383e77beb875bb1e61ca",
+    "url": "https://files.pythonhosted.org/packages/dc/53/2c50afa0b1e05ecdb4603818e85f7d174e683d874ef63a6abe3ac92220c8/opencv_python_headless-4.11.0.86-cp37-abi3-macosx_13_0_arm64.whl"
+  },
+  "opencv_python_headless-4.11.0.86-cp37-abi3-macosx_13_0_x86_64.whl": {
+    "sha256": "a66c1b286a9de872c343ee7c3553b084244299714ebb50fbdcd76f07ebbe6c81",
+    "url": "https://files.pythonhosted.org/packages/3b/43/68555327df94bb9b59a1fd645f63fafb0762515344d2046698762fc19d58/opencv_python_headless-4.11.0.86-cp37-abi3-macosx_13_0_x86_64.whl"
+  },
+  "opencv_python_headless-4.11.0.86-cp37-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl": {
+    "sha256": "0e0a27c19dd1f40ddff94976cfe43066fbbe9dfbb2ec1907d66c19caef42a57b",
+    "url": "https://files.pythonhosted.org/packages/dd/5c/c139a7876099916879609372bfa513b7f1257f7f1a908b0bdc1c2328241b/opencv_python_headless-4.11.0.86-cp37-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl"
+  },
+  "python-arm64.tar.gz": {
+    "sha256": "608715a9847420a9928bdf8d2fb8138b85fdd688880a5f957c25513160597255",
+    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.12.16%2B20261215-aarch64-apple-darwin-install_only_stripped.tar.gz"
+  },
+  "python-linux.tar.gz": {
+    "sha256": "482ab7e324d42b0701f9ae88a8a86e9591b84a9a89d69e91d760796474609aad",
+    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.12.16%2B20261215-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz"
+  },
+  "python-x64.tar.gz": {
+    "sha256": "c6383b7e07bfda82bde259e716b1a66b57e794601bc883c4a60a14d5685fa995",
+    "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.12.16%2B20261215-x86_64-apple-darwin-install_only_stripped.tar.gz"
+  },
+  "shiboken6-6.8.3-cp39-abi3-macosx_12_0_universal2.whl": {
+    "sha256": "483efc7dd53c69147b8a8ade71f7619c79ffc683efcb1dc4f4cb6c40bb23d29b",
+    "url": "https://files.pythonhosted.org/packages/e5/89/162c763f2799786e16f9045aa599dcf126e0f5f6a517f1e0251ba0be17e6/shiboken6-6.8.3-cp39-abi3-macosx_12_0_universal2.whl"
+  },
+  "shiboken6-6.8.3-cp39-abi3-manylinux_2_28_x86_64.whl": {
+    "sha256": "295a003466ca2cccf6660e2f2ceb5e6cef4af192a48a196a32d46b6f0c9ec5cb",
+    "url": "https://files.pythonhosted.org/packages/76/a1/f1958c9d00176044ab00464cd89b6969ef3a7d2ed12d316ff1eda3dec88f/shiboken6-6.8.3-cp39-abi3-manylinux_2_28_x86_64.whl"
+  }
+}

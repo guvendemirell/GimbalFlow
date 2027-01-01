@@ -1,0 +1,37 @@
+QWidget{background:#11151c;color:#e7ecf4;font:13px "Segoe UI";selection-background-color:#336866}
+QFrame#panel,QFrame#bar{background:#191f29;border:1px solid #293340;border-radius:12px}
+QLabel,QCheckBox,QRadioButton{background:transparent}
+QLabel#brand{font-size:21px;font-weight:700;letter-spacing:-0.4px}
+QLabel#meta{color:#a5b5c8;font-size:12px}
+QLabel#title{font-weight:600;font-size:15px}
+QLabel#mint{color:#65e6c4;font-weight:600}
+QPushButton,QComboBox,QDoubleSpinBox,QLineEdit{border:1px solid #354252;border-radius:7px;background:#232c38;padding:7px 10px}
+QPushButton{font-weight:600;min-height:17px}
+QPushButton:hover,QComboBox:hover{background:#2d394a;border-color:#58728b}
+QPushButton:checked{background:#1c413f;color:#79f5d8;border-color:#3e897c}
+QPushButton#go{background:#69e6c6;color:#0e2927;border:1px solid #69e6c6;padding:10px 19px;font-size:14px}
+QPushButton#go:hover{background:#a3f7df}
+QPushButton:disabled,QComboBox:disabled,QLabel:disabled,QCheckBox:disabled{color:#647384}
+QPushButton#go:disabled{background:#34424a;color:#96a6b4;border-color:#34424a}
+QComboBox QAbstractItemView{background:#232c38;padding:6px;selection-background-color:#295951}
+QComboBox::drop-down{border:0;width:23px}
+QCheckBox{spacing:10px;padding:4px 0}
+QCheckBox::indicator{width:16px;height:16px;border:1px solid #526173;background:#141a22;border-radius:5px}
+QCheckBox::indicator:checked{background:#65e6c4;image:url(check.svg);border-color:#65e6c4}
+QSlider{background:transparent;min-height:20px}
+QSlider::groove:horizontal{height:5px;background:#354252;border-radius:2px}
+QSlider::sub-page:horizontal{background:#59d9b9;border-radius:2px}
+QSlider::handle:horizontal{background:#e3fff7;width:14px;height:14px;margin:-5px 0;border-radius:7px}
+QTabWidget::pane{border:0;background:#191f29}
+QTabBar::tab{background:#191f29;color:#98a7ba;padding:10px 7px;border-bottom:2px solid #303b48;font-weight:600}
+QTabBar::tab:selected{color:#69e6c6;border-bottom:2px solid #69e6c6}
+QScrollArea,QWidget#page,QTabWidget,QTabBar,QWidget#qt_scrollarea_viewport{background:#191f29;border:0}
+QProgressBar{background:#2b3543;height:5px;max-height:5px;border-radius:2px;border:none}
+QProgressBar::chunk{background:#65e6c4;border-radius:2px}
+QScrollBar:vertical{width:8px;background:#191f29}
+QScrollBar::handle:vertical{background:#425269;border-radius:4px;min-height:20px}
+QScrollBar::add-line:vertical,QScrollBar::sub-line:vertical{height:0}
+QToolTip{border:1px solid #415067;background:#202d3b;padding:6px;color:white}
+QPlainTextEdit{background:#121922;border:1px solid #354252;border-radius:8px;padding:8px}
+QComboBox::down-arrow{image:url(down.svg);width:12px;height:7px}
+QDoubleSpinBox::up-button,QDoubleSpinBox::down-button{width:0px}
