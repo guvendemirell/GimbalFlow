@@ -1,7 +1,7 @@
 FFmpeg ve ffprobe 9.1 (Windows x64, Gyan Essentials)
 Telif hakkı FFmpeg geliştiricilerine aittir.
 GNU GPL v3 metni LICENSE dosyasında, derleme bilgileri README.txt dosyasındadır.
-İki araç değiştirilmeden dağıtılmaktadır. Denge bunları ayrı süreçler olarak çalıştırır.
+İki araç değiştirilmeden dağıtılmaktadır. GimbalFlow bunları ayrı süreçler olarak çalıştırır.
 İkili dosyalar
 https://www.gyan.dev/ffmpeg/builds/packages/ffmpeg-9.1-essentials_build.7z
 Arşivin SHA-256 değeri

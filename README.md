@@ -1,7 +1,10 @@
-# Denge AI Studio 2.0.0
+<p align="center"><img src="Studio/wordmark.png" width="210" alt="GimbalFlow"></p>
+
+# GimbalFlow 2.1.0
 
 Windows, macOS ve Linux için Türkçe arayüzlü video sabitleme ve efekt uygulaması. Videolar yerel olarak işlenir.
 
+- Turuncu ve altın sarısı Kehribar temasıyla birlikte altı kalıcı arayüz teması
 - Yürüyüş sarsıntısı ve jöle etkisi düzeltme, ayarlanabilir kırpma ve yan yana önizleme
 - 20 efekt, 16 renk stili, iki efekt katmanı ve özel `.cube` renk tabloları
 - Donanım algılama, kısa H.264 kodlama denemesi ve işlemciye otomatik dönüş
@@ -11,6 +14,12 @@ Windows, macOS ve Linux için Türkçe arayüzlü video sabitleme ve efekt uygul
 | Windows 11 x64 | EXE | CUDA, OpenCL |
 | macOS 13+ Apple Silicon veya Intel | Mimariye göre DMG | Metal |
 | Linux x86-64 | AppImage, DEB | CUDA, OpenCL |
+
+## Temalar
+
+Üst çubuktaki **Tema** menüsünden Kehribar, Okyanus, Orkide, Nane, Gül veya Porselen seçin. GimbalFlow seçiminizi hatırlar. Dışa aktarılan videonun renkleri değişmez.
+
+![Altı GimbalFlow teması](Temalar.jpg)
 
 ## İlk kullanım
 
@@ -26,4 +35,4 @@ Kaynak kodu, modeller, örnek videolar, yerel modüller ve paketleme betikleri [
 - [Derleme ve test adımları](Studio/PROJE.md)
 - [Üçüncü taraf bileşenler ve lisanslar](Studio/licenses/Bilesenler.txt)
 
-Denge AI Studio'nun kendi kodu için ayrıca bir açık kaynak lisansı belirtilmemiştir. Üçüncü taraf bileşenler kendi lisanslarına tabidir.
+GimbalFlow'nun kendi kodu için ayrıca bir açık kaynak lisansı belirtilmemiştir. Üçüncü taraf bileşenler kendi lisanslarına tabidir.

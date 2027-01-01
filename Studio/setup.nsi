@@ -2,12 +2,12 @@ Unicode true
 !include "MUI2.nsh"
 !include "x64.nsh"
 !include "LogicLib.nsh"
-!define VER "2.0.0"
-!define PRODUCT "Denge AI Studio"
+!define VER "2.1.0"
+!define PRODUCT "GimbalFlow"
 !define BACKUP "C:\Users\Administrator\Documents\Codex"
-!define KEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\DengeAIStudio64"
+!define KEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\GimbalFlow64"
 Name "${PRODUCT} ${VER}"
-OutFile "..\Denge-AI-Studio-${VER}-Kur.exe"
+OutFile "..\GimbalFlow-${VER}-Kur.exe"
 RequestExecutionLevel admin
 InstallDir "$PROGRAMFILES64\${PRODUCT}"
 SetCompressor zlib
@@ -17,8 +17,8 @@ Var Counter
 !define MUI_ICON "logo.ico"
 !define MUI_UNICON "logo.ico"
 !define MUI_ABORTWARNING
-!define MUI_WELCOMEPAGE_TITLE "Denge AI Studio ${VER}"
-!define MUI_WELCOMEPAGE_TEXT "Program tüm kullanıcılar için $PROGRAMFILES64\${PRODUCT} klasörüne kurulacak.$\r$\n$\r$\nProje ve kaynak ZIP dosyası ${BACKUP} altında ayrı bir klasöre yedeklenecek. Mevcut yedekler korunacak.$\r$\n$\r$\nDenge açıksa kapatın. Yaklaşık 1 GB boş alan gerekir. FFmpeg ve ffprobe pakete dahildir."
+!define MUI_WELCOMEPAGE_TITLE "GimbalFlow ${VER}"
+!define MUI_WELCOMEPAGE_TEXT "Program tüm kullanıcılar için $PROGRAMFILES64\${PRODUCT} klasörüne kurulacak.$\r$\n$\r$\nProje ve kaynak ZIP dosyası ${BACKUP} altında ayrı bir klasöre yedeklenecek. Mevcut yedekler korunacak.$\r$\n$\r$\nGimbalFlow açıksa kapatın. Yaklaşık 1 GB boş alan gerekir. FFmpeg ve ffprobe pakete dahildir."
 !define MUI_FINISHPAGE_TEXT "Programı Başlat menüsünden açabilirsiniz.$\r$\n$\r$\nKaynak yedeği$\r$\n$Backup$\r$\n$\r$\nBaşka bir hesaba geçerken bu klasördeki Kaynak ZIP dosyasını kullanın. Programı kaldırmak yedeği silmez."
 !insertmacro MUI_PAGE_WELCOME
 !insertmacro MUI_PAGE_INSTFILES
@@ -46,13 +46,13 @@ Section "Kurulum"
   WriteUninstaller "$INSTDIR\Kaldir.exe"
   WriteRegStr HKLM "${KEY}" "DisplayName" "${PRODUCT}"
   WriteRegStr HKLM "${KEY}" "DisplayVersion" "${VER}"
-  WriteRegStr HKLM "${KEY}" "DisplayIcon" "$INSTDIR\Denge.exe"
+  WriteRegStr HKLM "${KEY}" "DisplayIcon" "$INSTDIR\GimbalFlow.exe"
   WriteRegStr HKLM "${KEY}" "InstallLocation" "$INSTDIR"
   WriteRegStr HKLM "${KEY}" "UninstallString" '"$INSTDIR\Kaldir.exe"'
   WriteRegDWORD HKLM "${KEY}" "NoModify" 1
   WriteRegDWORD HKLM "${KEY}" "NoRepair" 1
-  CreateShortcut "$SMPROGRAMS\Denge AI Studio.lnk" "$INSTDIR\Denge.exe"
-  CreateShortcut "$DESKTOP\Denge AI Studio.lnk" "$INSTDIR\Denge.exe"
+  CreateShortcut "$SMPROGRAMS\GimbalFlow.lnk" "$INSTDIR\GimbalFlow.exe"
+  CreateShortcut "$DESKTOP\GimbalFlow.lnk" "$INSTDIR\GimbalFlow.exe"
   IfErrors appError
   DetailPrint "Proje yedekleniyor..."
   ClearErrors
@@ -73,7 +73,7 @@ reserved:
   ClearErrors
   SetOverwrite off
   SetOutPath "$Backup"
-  File "..\Denge-AI-Studio-${VER}-Kaynak.zip"
+  File "..\GimbalFlow-${VER}-Kaynak.zip"
   SetOutPath "$Backup\Studio"
   File /r "..\build\source\*"
   IfErrors backupError
@@ -90,7 +90,7 @@ reserved:
   IfFileExists "$Backup\Studio\bin\ffprobe.exe" 0 backupError
   Goto complete
 appError:
-  MessageBox MB_ICONSTOP "Program kurulamadı. Denge'yi kapatın ve disk alanını kontrol edin."
+  MessageBox MB_ICONSTOP "Program kurulamadı. GimbalFlow'u kapatın ve disk alanını kontrol edin."
   Abort
 backupError:
   MessageBox MB_ICONSTOP "Program kuruldu ancak proje yedeği tamamlanamadı. ${BACKUP} klasörünün izinlerini ve disk alanını kontrol edin. Kaynak ZIP dosyasını ayrıca indirebilirsiniz."
@@ -104,8 +104,8 @@ Section "Uninstall"
   SetShellVarContext all
   StrCpy $INSTDIR "$PROGRAMFILES64\${PRODUCT}"
   SetOutPath "$TEMP"
-  Delete "$SMPROGRAMS\Denge AI Studio.lnk"
-  Delete "$DESKTOP\Denge AI Studio.lnk"
+  Delete "$SMPROGRAMS\GimbalFlow.lnk"
+  Delete "$DESKTOP\GimbalFlow.lnk"
   DeleteRegKey HKLM "${KEY}"
   !include "../build/remove.nsh"
   Delete "$INSTDIR\Kaldir.exe"

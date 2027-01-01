@@ -28,3 +28,8 @@ Thumbs.db
 *.mp4
 !Studio/Ornek.mp4
 !Studio/Yuruyus.mp4
+/tema*.png
+/*.zip.tmp
+/*.hfs
+/SHA256SUMS.txt
+/check-*/

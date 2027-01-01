@@ -1,4 +1,10 @@
-DENGE AI STUDIO 2.0.0  |  Windows • macOS • Linux
+GimbalFlow 2.1.0  |  Windows • macOS • Linux
+
+TEMA
+• Üst çubuktan Kehribar, Okyanus, Orkide, Nane, Gül veya açık renkli
+  Porselen temasını seçin. Seçim kullanıcı hesabınızda otomatik saklanır.
+  Tema yalnızca arayüzü değiştirir. Video renkleri Efektler sekmesinden ayarlanır.
+• Video seçmek için GimbalFlow logosuna tıklayın veya videoyu üzerine bırakın.
 
 DONANIM SEÇİMİ
 • Donanım sekmesi algılanan kartları ve örnek klipte çalışan kodlayıcıyı
@@ -18,7 +24,7 @@ DONANIM SEÇİMİ
 
 macOS 13 VE ÜZERİ
 • Apple Silicon veya Intel işlemcinize uygun DMG dosyasını açın.
-  Denge AI Studio uygulamasını Applications klasörüne sürükleyin.
+  GimbalFlow uygulamasını Applications klasörüne sürükleyin.
   Görüntüyü çıkarın. Uygulamayı Applications içinden başlatın.
   Paket Apple tarafından noter onaylı değildir. Gatekeeper açılışı
   engelleyebilir. Kaynağa güvenmiyorsanız açmayın.
@@ -27,37 +33,37 @@ macOS 13 VE ÜZERİ
 LINUX x86-64
 • Güncel 64 bit masaüstü dağıtımı gerekir. Debian 12 veya daha yeni sürümler
   önerilir. AppImage için dosyada çalıştırma izni verin veya terminalde
-  chmod +x Denge-AI-Studio-2.0.0-Linux-x86_64.AppImage
-  ./Denge-AI-Studio-2.0.0-Linux-x86_64.AppImage
+  chmod +x GimbalFlow-2.1.0-Linux-x86_64.AppImage
+  ./GimbalFlow-2.1.0-Linux-x86_64.AppImage
   FUSE yoksa aynı komutun sonuna --appimage-extract-and-run ekleyin.
 • Alternatif olarak Debian veya Ubuntu için indirme klasöründe
-  sudo apt install ./Denge-AI-Studio-2.0.0-Linux-amd64.deb
-  Ardından uygulama menüsünden veya denge-ai-studio komutuyla açın.
-  Paketle gelen tanı için denge-ai-studio --self-test kullanabilirsiniz.
+  sudo apt install ./GimbalFlow-2.1.0-Linux-amd64.deb
+  Ardından uygulama menüsünden veya gimbalflow komutuyla açın.
+  Paketle gelen tanı için gimbalflow --self-test kullanabilirsiniz.
   VA-API için /dev/dri/renderD* erişimi, OpenCL ve CUDA için uygun sürücü
   gerekir. Uygulamayı normal kullanıcı hesabıyla çalıştırın.
 • Windows dışındaki paketlerde kaynak yedeği otomatik oluşturulmaz.
   Arşivlemek için ayrı Kaynak ZIP dosyasını saklayın.
 
 WINDOWS 11 x64
-• Kurulum yönetici izniyle C:\Program Files\Denge AI Studio klasörüne yapılır.
+• Kurulum yönetici izniyle C:\Program Files\GimbalFlow klasörüne yapılır.
   Programı Başlat menüsünden veya masaüstü kısayolundan açın. Bu sürüm
   dijital olarak imzalanmamıştır. Python kurulumu gerekmez.
 • Proje ve kaynak arşivi C:\Users\Administrator\Documents\Codex altında
-  Denge AI Studio 2.0.0 klasörüne yedeklenir. Aynı ad varsa yeni bir numara
+  GimbalFlow 2.1.0 klasörüne yedeklenir. Aynı ad varsa yeni bir numara
   eklenir. Kaldırma bu yedeği silmez. Başka hesapta devam etmek için yedek
   klasöründeki Kaynak.zip ile biten dosyayı kullanın. Bu, kurulum anının
   kopyasıdır. Güncel geliştirme adımları yedekteki Studio\PROJE.md içindedir.
 • FFmpeg 9.1 ve ffprobe 9.1 Windows x64 sürümleri bin klasörüne dahildir.
-  Denge, video işlemleri için yalnızca bu kopyaları kullanır. Ayrı kurulum,
+  GimbalFlow, video işlemleri için yalnızca bu kopyaları kullanır. Ayrı kurulum,
   WinGet veya internet gerekmez. Bilgisayardaki FFmpeg ve PATH değişmez.
-  Denge.exe'yi taşırken tüm klasörü birlikte taşıyın. Eksik dosya hatasında
+  GimbalFlow.exe'yi taşırken tüm klasörü birlikte taşıyın. Eksik dosya hatasında
   programı yeniden kurun. Kartımı test et raporunda her
   iki aracın sürümünü ve “Paket içi” ifadesini kontrol edebilirsiniz.
   Windows 11 N sürümünde Media Feature Pack gerekebilir.
 • Dizüstünü prize takın, güncel NVIDIA sürücüsü kullanın. Kartımı test et
   düğmesine basın. Sonuç penceresinden Kopyala ile raporu alabilirsiniz.
-  Rapor yerel uygulama verisindeki Denge AI Studio / Raporlar dizinine
+  Rapor yerel uygulama verisindeki GimbalFlow / Raporlar dizinine
   kaydedilir. Tam konum pencerede yazılıdır. Hiçbir video yüklenmez.
 • Örnekler → 4 sn önizle → yan yana karşılaştır. Sonra Video ekle
   veya dosyalarınızı pencereye bırakın. İlk deneme için Otomatik, güç %100,
@@ -96,7 +102,7 @@ WINDOWS 11 x64
   önizlemeyi izleyin ve MP4 dışa aktar düğmesiyle kaydedin. L1 ile eski
   yöntemi kıyaslamak için aynı kaynakta sadece L1 seçeneğini değiştirin.
 • Hareketli sahnelerde kamera yolunu hesaplarken kırpma sınırına göre
-  görüntünün ne kadar dönebileceği ve kayabileceği belirlenir. Denge,
+  görüntünün ne kadar dönebileceği ve kayabileceği belirlenir. GimbalFlow,
   vid.stab çözücüsüyle hız, ivme ve ivmedeki ani değişimleri birlikte
   azaltmaya çalışır. Uzun sahneler örtüşen bölümlerde işlenir. Üst üste
   filtreleme yapılmaz. Nihai dönüşüm tek seferde uygulanır.
@@ -198,7 +204,7 @@ AÇIK KAYNAK BİLDİRİMİ
 vid.stab, Georg Martius ve katkıda bulunanlar, LGPL-2.1-or-later
 https://github.com/georgmartius/vid.stab
 Bu dağıtım vid.stab projesinin doğrusal programlama çözücüsünü içerir.
-Denge için uyarlanan kamera yolu modeli ve çözücü ayrı, değiştirilebilir
+GimbalFlow için uyarlanan kamera yolu modeli ve çözücü ayrı, değiştirilebilir
 bir dinamik kitaplık olarak dağıtılır. Tam kaynak, lisans ve derleme adımları vidstab
 dizinindedir. Haricî FFmpeg'de vidstab filtresi bulunması gerekmez.
 
@@ -210,8 +216,8 @@ ortamında scikit-learn, train.py ve train_detail.py kullanılır. benchmark.py
 Linux'ta video destekli OpenCV ve FFmpeg gerektirir. Test verisi geçicidir.
 Derleme örneği (Linux, Zig 0.13, binutils, NSIS 3)
 python icon.py
-zig cc -target x86_64-windows-gnu -Os -luser32 launch.c app.res -o Denge.exe
-objcopy --subsystem windows Denge.exe
+zig cc -target x86_64-windows-gnu -Os -luser32 launch.c app.res -o GimbalFlow.exe
+objcopy --subsystem windows GimbalFlow.exe
 zig cc -target x86_64-windows-gnu -Os -shared -Igpu gpu/flow.c -o gpu/flow.dll
 gpu/build.py betiğini gpu dizininde NVRTC ve ptxas 12.1 ile çalıştırın.
 Ardından program dizininde python package.py çalıştırın. Üst dizinde yeni

@@ -1,4 +1,4 @@
-"""Denge AI Studio. Offline two-pass stabilization. Run in a private, empty job folder."""
+"""GimbalFlow. Offline two-pass stabilization. Run in a private, empty job folder."""
 
 import os, json, subprocess as sp
 from pathlib import Path

@@ -37,7 +37,7 @@ def metrics():
 
 def diagnose(ff, config, notify, tick):
     lines = [
-        "Denge AI Studio 2.0.0    •    Donanım testi",
+        "GimbalFlow 2.1.0    •    Donanım testi",
         time.strftime("%Y-%m-%d %H:%M"),
         platform.system() + " • " + platform.machine(),
         hardware.summary(ff),
@@ -366,7 +366,7 @@ class Worker(QThread):
                 dest = None if preview else Path(self.dest)
                 if dest:
                     dest.mkdir(parents=True, exist_ok=True)
-                with tempfile.TemporaryDirectory(dir=dest, prefix="denge-") as folder:
+                with tempfile.TemporaryDirectory(dir=dest, prefix="gimbalflow-") as folder:
                     tmp = Path(folder) / "render.mp4"
 
                     def progress(s, p, i, dev):
@@ -388,7 +388,7 @@ class Worker(QThread):
                             raise ValueError("Klip önizleme için çok kısa.")
                         self.result.emit("preview", (pairs, rep))
                         return
-                    outfile = publish(tmp, dest / (Path(source).stem + " - Denge.mp4"))
+                    outfile = publish(tmp, dest / (Path(source).stem + " - GimbalFlow.mp4"))
                     desc = " · ".join(rep["used"] + [rep["encoder"]])
                     extra = []
                     if rep.get("effects"):

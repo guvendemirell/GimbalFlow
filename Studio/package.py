@@ -13,7 +13,7 @@ BUILD = OUT / "build"
 VER = re.search(
     r'!define VER "([^"]+)"', (ROOT / "setup.nsi").read_text(encoding="utf-8")
 ).group(1)
-STEM = f"Denge-AI-Studio-{VER}"
+STEM = f"GimbalFlow-{VER}"
 DEPS = {"bin", "runtime"}
 DEV = {
     "package.py",
@@ -37,13 +37,17 @@ DEV = {
 def select():
     # Do not archive personal files, caches or exports placed next to the code.
     names = DEV | {
-        "Denge.exe",
+        "GimbalFlow.exe",
         "Ornek.mp4",
         "Yuruyus.mp4",
         "README.txt",
         "check.svg",
         "down.svg",
         "logo.ico",
+        "icon.png",
+        "wordmark.png",
+        "down_light.svg",
+        "check_light.svg",
         "logo.svg",
         "theme.css",
         "detail.npz",
@@ -109,7 +113,7 @@ def main():
         "runtime/PyOpenColorIO/PyOpenColorIO.pyd",
         "runtime/PyOpenColorIO/bin/OpenColorIO_2_6.dll",
         "runtime/PySide6/QtCore.pyd",
-        "Denge.exe",
+        "GimbalFlow.exe",
         "vidstab/denge_path.dll",
     ]:
         if Path(name) not in files:

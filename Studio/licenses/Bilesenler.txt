@@ -1,5 +1,5 @@
-Denge AI Studio | Sürüm 2.0.0
-Bu paket aşağıdaki üçüncü taraf bileşenlerini içerir. Denge'nin kendi kaynak
+GimbalFlow | Sürüm 2.1.0
+Bu paket aşağıdaki üçüncü taraf bileşenlerini içerir. GimbalFlow'un kendi kaynak
 dosyaları Python, C, CUDA ve kurulum betikleri halinde uygulamanın yanındadır.
 Bileşenlerin telif ve lisans bildirimleri ilgili dosyalardadır.
 
@@ -24,7 +24,7 @@ https://github.com/opencv/opencv-python
 NVIDIA Optical Flow SDK API 2 başlıkları ve yeniden dağıtım koşulları
 gpu/nvOpticalFlowCommon.h ve gpu/nvOpticalFlowCuda.h
 https://github.com/NVIDIA/NVIDIAOpticalFlowSDK
-Denge CUDA işlevleri CUDA 12.1 NVRTC ve ptxas ile derlenmiştir. Sürücü,
+GimbalFlow CUDA işlevleri CUDA 12.1 NVRTC ve ptxas ile derlenmiştir. Sürücü,
 TensorRT paketle birlikte dağıtılmaz.
 vid.stab IPM • LGPL-2.1-or-later • vidstab/BUILD.txt ve COPYING.LESSER
 Windows FFmpeg 9.1 ve ffprobe 9.1 • GPL v3 • FFmpeg/LICENSE ve FFmpeg/README.txt

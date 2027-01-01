@@ -15,6 +15,6 @@ try:
     sys.exit(app.exec())
 except Exception:
     ctypes.windll.user32.MessageBoxW(
-        None, traceback.format_exc()[-1600:], "Denge AI Studio", 16
+        None, traceback.format_exc()[-1600:], "GimbalFlow", 16
     )
     sys.exit(1)

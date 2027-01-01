@@ -1,14 +1,14 @@
-Denge AI Studio 1.2 | vid.stab solver module
+GimbalFlow 1.2 | vid.stab solver module
 
 Upstream https://github.com/georgmartius/vid.stab/tree/e2445c4081658318223762a696eb1c645c2d7168
 Copyright Georg Martius and contributors. LGPL-2.1-or-later.
 The files lpsolver_ipm.c, lpsolver.h, vidstabdefines.h, vidstab_api.h,
 LICENSE, COPYING.LESSER and RELICENSE.md are unmodified from that revision.
-denge_path.c is new code for Denge AI Studio, 2026, LGPL-2.1-or-later.
+denge_path.c is new code for GimbalFlow, 2026, LGPL-2.1-or-later.
 The module uses the upstream IPM backend with a custom single-axis trajectory
 model and per-frame bounds. It does not link to FFmpeg or GLPK.
 
-You can modify and replace this DLL, and debug modifications. Close Denge
+You can modify and replace this DLL, and debug modifications. Close GimbalFlow
 and rebuild in this directory. Back up the prior DLL before replacing it.
 The source for the caller is ../pathopt.py. No installer rebuild is required.
 See COPYING.LESSER for the licence and warranty disclaimer.

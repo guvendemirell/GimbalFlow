@@ -18,8 +18,8 @@ int WINAPI WinMain(HINSTANCE inst, HINSTANCE prev, LPSTR args, int show) {
                       &si, &proc)) {
     MessageBoxW(
         NULL,
-        L"Program dosyaları bulunamadı. Denge AI Studio'yu yeniden kurun.",
-        L"Denge AI Studio", MB_ICONERROR);
+        L"Program dosyaları bulunamadı. GimbalFlow'u yeniden kurun.",
+        L"GimbalFlow", MB_ICONERROR);
     return 1;
   }
   CloseHandle(proc.hThread);

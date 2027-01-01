@@ -18,5 +18,5 @@ int main(int argc,char **argv){
   if(!args)return 1;
   args[0]=exe;args[1]="-I";args[2]="-B";args[3]="-X";args[4]="utf8";args[5]=entry;
   for(int i=1;i<argc;i++)args[i+5]=argv[i];
-  execv(exe,args);perror("Denge");return 1;
+  execv(exe,args);perror("GimbalFlow");return 1;
 }

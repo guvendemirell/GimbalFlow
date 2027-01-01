@@ -90,7 +90,7 @@ def prepare(arch):
         ]
         run(*zig, *solver, "-o", sub / "denge_path.dylib")
         run(*zig, "-shared", "-O2", ROOT / "gpu/metal.c", "-o", sub / "metal.dylib")
-        run(*zig, "-O2", ROOT / "mac-launch.c", "-o", sub / "Denge")
+        run(*zig, "-O2", ROOT / "mac-launch.c", "-o", sub / "GimbalFlow")
 
 
 def chosen(n):
@@ -230,19 +230,21 @@ def populate(root, arch):
 def mac_app(arch, base, root):
     from PIL import Image
 
-    c = base / "Denge AI Studio.app/Contents"
-    copy(CACHE / arch / "Denge", c / "MacOS/Denge")
-    (c / "MacOS/Denge").chmod(0o755)
-    Image.open(ROOT / "logo.ico").resize((1024, 1024)).save(c / "Resources/Denge.icns")
+    c = base / "GimbalFlow.app/Contents"
+    copy(CACHE / arch / "GimbalFlow", c / "MacOS/GimbalFlow")
+    (c / "MacOS/GimbalFlow").chmod(0o755)
+    Image.open(ROOT / "icon.png").resize((1024, 1024)).save(
+        c / "Resources/GimbalFlow.icns"
+    )
     (c / "Info.plist").write_bytes(
         plistlib.dumps(
             dict(
-                CFBundleDisplayName="Denge AI Studio",
-                CFBundleName="Denge AI Studio",
-                CFBundleIdentifier="studio.denge.video",
+                CFBundleDisplayName="GimbalFlow",
+                CFBundleName="GimbalFlow",
+                CFBundleIdentifier="studio.gimbalflow.video",
                 CFBundlePackageType="APPL",
-                CFBundleExecutable="Denge",
-                CFBundleIconFile="Denge.icns",
+                CFBundleExecutable="GimbalFlow",
+                CFBundleIconFile="GimbalFlow.icns",
                 CFBundleVersion=win.VER,
                 CFBundleShortVersionString=win.VER,
                 LSMinimumSystemVersion="13.0",
@@ -258,10 +260,10 @@ def dmg(arch, base):
     raw = OUT / (arch + ".hfs")
     with raw.open("wb") as f:
         f.truncate(880 * 1024**2)
-    run("mkfs.hfsplus", "-v", "Denge AI Studio", raw)
+    run("mkfs.hfsplus", "-v", "GimbalFlow", raw)
     run("hfsplus", raw, "addall", base)
     for f in base.rglob("*"):
-        if f.is_file() and f.name in ("Denge", "ffmpeg", "ffprobe", "python3.12"):
+        if f.is_file() and f.name in ("GimbalFlow", "ffmpeg", "ffprobe", "python3.12"):
             run("hfsplus", raw, "chmod", "0755", "/" + str(f.relative_to(base)))
     run("hfsplus", raw, "symlink", "/Applications", "/Applications")
     run(
@@ -281,28 +283,28 @@ def dmg(arch, base):
 def linux(base, root):
     desk = """[Desktop Entry]
 Type=Application
-Name=Denge AI Studio
+Name=GimbalFlow
 Comment=Video sabitleme ve efektler
-Exec=denge-ai-studio
-Icon=denge-ai-studio
+Exec=gimbalflow
+Icon=gimbalflow
 Terminal=false
 Categories=AudioVideo;Video;
 """
     runfile = """#!/bin/sh
 set -eu
 HERE="$(CDPATH= cd -- "$(dirname -- "$(readlink -f -- "$0")")" && pwd)"
-ROOT="$HERE/opt/denge-ai-studio"
+ROOT="$HERE/opt/gimbalflow"
 exec "$ROOT/python/bin/python3.12" -I -B -X utf8 "$ROOT/start.py" "$@"
 """
-    icon = "denge-ai-studio.svg"
-    desktop = "denge-ai-studio.desktop"
+    icon = "gimbalflow.png"
+    desktop = "gimbalflow.desktop"
     write(base / "usr/share/applications" / desktop, desk)
-    copy(root / "logo.svg", base / "usr/share/icons/hicolor/scalable/apps" / icon)
+    copy(root / "icon.png", base / "usr/share/icons/hicolor/512x512/apps" / icon)
     write(
-        base / "usr/bin/denge-ai-studio",
+        base / "usr/bin/gimbalflow",
         runfile.replace("$HERE/opt/", "$HERE/../../opt/"),
     )
-    (base / "usr/bin/denge-ai-studio").chmod(0o755)
+    (base / "usr/bin/gimbalflow").chmod(0o755)
     for p in [base, *base.rglob("*")]:
         if p.is_dir():
             p.chmod(0o755)
@@ -314,15 +316,15 @@ exec "$ROOT/python/bin/python3.12" -I -B -X utf8 "$ROOT/start.py" "$@"
     shutil.copytree(base, deb, copy_function=os.link)
     write(
         deb / "DEBIAN/control",
-        f"""Package: denge-ai-studio
+        f"""Package: gimbalflow
 Version: {win.VER}
 Architecture: amd64
 Section: video
 Priority: optional
-Maintainer: Denge AI Studio <dengeteam@localhost>
+Maintainer: GimbalFlow <gimbalflow@localhost>
 Depends: libc6 (>= 2.34), libstdc++6, libgl1, libegl1, libglib2.0-0, libxkbcommon0, libxkbcommon-x11-0, libfontconfig1, libdbus-1-3, libxcb-cursor0, libxcb-icccm4, libxcb-image0, libxcb-keysyms1, libxcb-render-util0, libxcb-xinerama0, libxcb-randr0, libxcb-shape0, libxcb-shm0, libxcb-sync1, libxcb-xfixes0, libx11-xcb1, libxrender1, libxext6
 Recommends: pciutils
-Description: Denge AI Studio video stabilization and effects editor
+Description: GimbalFlow video stabilization and effects editor
 """,
     )
     (deb / "DEBIAN").chmod(0o755)
@@ -331,7 +333,7 @@ Description: Denge AI Studio video stabilization and effects editor
         "dpkg-deb",
         "--root-owner-group",
         "-Zzstd",
-        "-z8",
+        "-z5",
         "--threads-max=3",
         "-b",
         deb,
@@ -340,8 +342,8 @@ Description: Denge AI Studio video stabilization and effects editor
     write(base / "AppRun", runfile)
     (base / "AppRun").chmod(0o755)
     write(base / desktop, desk)
-    copy(root / "logo.svg", base / icon)
-    copy(root / "logo.svg", base / ".DirIcon")
+    copy(root / "icon.png", base / icon)
+    copy(root / "icon.png", base / ".DirIcon")
     image = OUT / (STEM + "-Linux-x86_64.AppImage")
     runtime = fetch("appimage-runtime")
     run(
@@ -352,7 +354,7 @@ Description: Denge AI Studio video stabilization and effects editor
         "-comp",
         "zstd",
         "-Xcompression-level",
-        "12",
+        "6",
         "-b",
         "1M",
         "-offset",
@@ -376,9 +378,9 @@ if __name__ == "__main__":
     prepare(arch)
     base = OUT / ("stage-" + arch)
     root = base / (
-        "opt/denge-ai-studio"
+        "opt/gimbalflow"
         if arch == "linux"
-        else "Denge AI Studio.app/Contents/Resources/Studio"
+        else "GimbalFlow.app/Contents/Resources/Studio"
     )
     populate(root, arch)
     if arch == "linux":

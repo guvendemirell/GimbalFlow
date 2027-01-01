@@ -1,4 +1,4 @@
-"""Denge AI Studio • Cross-platform desktop."""
+"""GimbalFlow • Cross-platform desktop."""
 
 from pathlib import Path
 import sys, os, threading
@@ -25,7 +25,7 @@ from PySide6.QtGui import (
 )
 from support import BASE, Worker, metrics
 from media_tools import findff, MISSING
-import effects, hardware
+import effects, hardware, themes
 import cv2
 import numpy as np
 from motion import PROFILES
@@ -87,10 +87,12 @@ def pix(data):
 
 class Screen(QWidget):
     chosen = Signal(object)
+    browseRequested = Signal()
 
     def __init__(self):
         super().__init__()
         self.setMinimumSize(270, 160)
+        self.wordmark = QPixmap(str(BASE / "wordmark.png"))
         self.first = QPixmap()
         self.second = QPixmap()
         self.split = 0.5
@@ -98,17 +100,23 @@ class Screen(QWidget):
         self.aim = False
         self.target = None
         self.area = QRect()
-        self.setCursor(Qt.SplitHCursor)
+        self.setCursor(Qt.PointingHandCursor)
 
     def display(self, a, b=None):
         self.first = pix(a)
+        self.setCursor(
+            Qt.PointingHandCursor if self.first.isNull() else Qt.SplitHCursor
+        )
         self.second = pix(b) if b else QPixmap()
         self.update()
 
     def paintEvent(self, event):
         q = QPainter(self)
         q.setRenderHint(QPainter.SmoothPixmapTransform)
-        q.fillRect(self.rect(), QColor("#090d13"))
+        pal = themes.palette()
+        q.fillRect(
+            self.rect(), QColor(pal["canvas"] if self.first.isNull() else "#0c0c0e")
+        )
 
         def draw(pm, r):
             z = pm.size().scaled(r.size(), Qt.KeepAspectRatio)
@@ -125,9 +133,29 @@ class Screen(QWidget):
             q.drawText(QRect(x, y, 86, 25), Qt.AlignCenter, title)
 
         if self.first.isNull():
-            q.setPen(QColor("#62e4c5"))
-            q.setFont(QFont(QApplication.font().family(), 15))
-            q.drawText(self.rect(), Qt.AlignCenter, "Videoları buraya bırakın")
+            self.area = QRect()
+            radius = min(264, self.height() - 70, self.width() - 44)
+            rect = QRect(
+                (self.width() - radius) // 2,
+                (self.height() - radius - 46) // 2,
+                radius,
+                radius,
+            )
+            q.drawPixmap(rect, self.wordmark)
+            q.setPen(QColor(pal["ink"]))
+            q.setFont(QFont(QApplication.font().family(), 12, QFont.DemiBold))
+            q.drawText(
+                QRect(0, rect.bottom(), self.width(), 28),
+                Qt.AlignCenter,
+                "Videoyu buraya sürükle",
+            )
+            q.setPen(QColor(pal["muted"]))
+            q.setFont(QFont(QApplication.font().family(), 10))
+            q.drawText(
+                QRect(0, rect.bottom() + 29, self.width(), 22),
+                Qt.AlignCenter,
+                "veya dosya seçmek için tıkla",
+            )
             return
         if self.mode == 1 and not self.second.isNull():
             half = self.width() // 2
@@ -146,9 +174,9 @@ class Screen(QWidget):
             q.restore()
             badge(a.right() - 96, a.top() + 10, "SONRA")
             if self.mode == 0:
-                q.setPen(QPen(QColor("#66eaca"), 2))
+                q.setPen(QPen(QColor(pal["accent"]), 2))
                 q.drawLine(x, a.top(), x, a.bottom())
-                q.setBrush(QColor("#163631"))
+                q.setBrush(QColor(pal["canvas"]))
                 q.drawEllipse(QPoint(x, a.center().y()), 15, 15)
                 q.drawText(
                     QRect(x - 15, a.center().y() - 15, 30, 30), Qt.AlignCenter, "‹ ›"
@@ -158,7 +186,7 @@ class Screen(QWidget):
             badge(a.left() + 10, a.top() + 10, "KAYNAK")
         if self.target:
             q.setBrush(Qt.NoBrush)
-            q.setPen(QPen(QColor("#62ffce"), 2))
+            q.setPen(QPen(QColor(pal["end"]), 2))
             q.drawEllipse(
                 QPoint(
                     a.x() + round(a.width() * self.target[0]),
@@ -169,6 +197,9 @@ class Screen(QWidget):
             )
 
     def mousePressEvent(self, e):
+        if self.first.isNull() and e.button() == Qt.LeftButton:
+            self.browseRequested.emit()
+            return
         a = self.area
         if not a.contains(e.position().toPoint()):
             return
@@ -200,9 +231,10 @@ class Graph(QWidget):
 
     def paintEvent(self, e):
         p = QPainter(self)
-        p.fillRect(self.rect(), QColor("#10161f"))
+        pal = themes.palette()
+        p.fillRect(self.rect(), QColor(pal["bg"]))
         if not self.values:
-            p.setPen(QColor("#899ab1"))
+            p.setPen(QColor(pal["muted"]))
             p.drawText(
                 self.rect(),
                 Qt.AlignCenter,
@@ -218,7 +250,7 @@ class Graph(QWidget):
                 40 - h,
                 max(1, int(step) - 1),
                 h,
-                QColor("#f9b670" if h > 29 else "#54cbb1"),
+                QColor("#ec654d" if h > 29 else pal["accent"]),
             )
 
 
@@ -227,8 +259,8 @@ class Main(QMainWindow):
 
     def __init__(self):
         super().__init__()
-        self.setWindowTitle("Denge AI Studio  •  2.0.0")
-        self.setWindowIcon(QIcon(str(BASE / "logo.ico")))
+        self.setWindowTitle("GimbalFlow  •  2.1.0")
+        self.setWindowIcon(QIcon(str(BASE / "icon.png")))
         self.resize(1210, 810)
         self.setAcceptDrops(True)
         self.inputs = []
@@ -242,7 +274,7 @@ class Main(QMainWindow):
                 QStandardPaths.writableLocation(QStandardPaths.MoviesLocation)
                 or Path.home()
             )
-            / "Denge"
+            / "GimbalFlow"
         )
         self.player = QTimer(self)
         self.player.setInterval(50)
@@ -253,9 +285,16 @@ class Main(QMainWindow):
         root.setContentsMargins(18, 12, 18, 14)
         root.setSpacing(12)
         logo = QLabel()
-        logo.setPixmap(QIcon(str(BASE / "logo.ico")).pixmap(38, 38))
+        logo.setPixmap(
+            QPixmap(str(BASE / "icon.png")).scaled(
+                60, 60, Qt.KeepAspectRatio, Qt.SmoothTransformation
+            )
+        )
+        logo.setFixedSize(60, 54)
+        logo.setAlignment(Qt.AlignCenter)
+        self.theme = themes.picker()
         self.hw = label("Yerel işleme", "mint")
-        self.add = button("＋  Video ekle", self.browse)
+        self.add = button("＋  Video ekle", self.browse, "add")
         self.test = button("Kartımı test et", lambda: self.launch("test"))
         self.hw.setMaximumWidth(318)
         self.hw.setMinimumWidth(0)
@@ -269,11 +308,13 @@ class Main(QMainWindow):
         row(
             root,
             logo,
-            label("Denge AI Studio", "brand"),
-            label("2.0.0"),
+            label('Gimbal<span style="color:#ee890e">Flow</span>', "brand"),
+            label("2.1.0"),
             None,
             self.hw,
             None,
+            label("Tema"),
+            self.theme,
             self.test,
             self.demo,
             self.add,
@@ -290,6 +331,7 @@ class Main(QMainWindow):
         self.details = label("MP4   MOV   AVI   MKV")
         row(left, label("Kuyruk", "title"), (self.choose, 1), self.remove, self.details)
         self.screen = Screen()
+        self.screen.browseRequested.connect(self.add.click)
         self.screen.chosen.connect(self.aimed)
         left.addWidget(self.screen, 1)
         self.compare = combo(["Kaydırmalı", "Yan yana", "Önce", "Sonra"])
@@ -1090,13 +1132,10 @@ class Main(QMainWindow):
 def appstart():
     os.chdir(BASE)
     app = QApplication.instance() or QApplication(sys.argv)
-    app.setApplicationName("Denge AI Studio")
+    app.setApplicationName("GimbalFlow")
     app.setStyle("Fusion")
-    app.setStyleSheet(
-        (BASE / "theme.css")
-        .read_text(encoding="utf-8")
-        .replace("Segoe UI", app.font().family())
-    )
+    app.setWindowIcon(QIcon(str(BASE / "icon.png")))
+    themes.apply(themes.saved(), False)
     win = Main()
     size = app.primaryScreen().availableGeometry()
     win.resize(min(1210, size.width() - 20), min(810, size.height() - 44))
