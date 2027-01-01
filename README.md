@@ -4,6 +4,12 @@
 
 Windows, macOS ve Linux için Türkçe arayüzlü video sabitleme ve efekt uygulaması. Videolar yerel olarak işlenir.
 
+**[Tanıtım videosunu indir (MP4, 22 saniye)](https://github.com/guvendemirell/GimbalFlow/releases/download/v2.1.0/GimbalFlow-Tanitim.mp4)** · **[Kullanım kılavuzunu indir (PDF, 10 sayfa)](https://github.com/guvendemirell/GimbalFlow/releases/download/v2.1.0/GimbalFlow-Kilavuz.pdf)**
+
+[![Vapur animasyonunda sabitleme öncesi ve sonrası yan yana. Tam tanıtım videosunu indirmek için tıklayın.](docs/GimbalFlow-onizleme.gif)](https://github.com/guvendemirell/GimbalFlow/releases/download/v2.1.0/GimbalFlow-Tanitim.mp4)
+
+## Özellikler
+
 - Turuncu ve altın sarısı Kehribar temasıyla birlikte altı kalıcı arayüz teması
 - Yürüyüş sarsıntısı ve jöle etkisi düzeltme, ayarlanabilir kırpma ve yan yana önizleme
 - 20 efekt, 16 renk stili, iki efekt katmanı ve özel `.cube` renk tabloları
@@ -31,7 +37,7 @@ Linux paketleri örnek video ile denendi. Fiziksel Windows, Mac ve GPU testleri 
 
 Kaynak kodu, modeller, örnek videolar, yerel modüller ve paketleme betikleri [Studio](Studio/) dizinindedir. Kurulum paketleri ve büyük çalışma zamanı bağımlılıkları Git geçmişine dahil edilmez.
 
-- [Kullanım kılavuzu](Studio/README.txt)
+- [Ayrıntılı kullanım notları (TXT)](Studio/README.txt)
 - [Derleme ve test adımları](Studio/PROJE.md)
 - [Üçüncü taraf bileşenler ve lisanslar](Studio/licenses/Bilesenler.txt)
 
